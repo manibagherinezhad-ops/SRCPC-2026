@@ -1,0 +1,156 @@
+/* SRCPC 2026 — Beyond the Code: pinned, scroll-driven hero journey.
+   Without .is-on (no WebGL, reduced motion, before hydration) nothing here
+   changes the hero. */
+.journey{position:relative;--copy-out:0;--pieces-out:0;--space:1;--space-open:0;--canvas:0;--journey-vw:100vw}
+/* The next sections rise over the last stretch of the pinned stage while the
+   scene dissolves (negative margin + the stage painted beneath following
+   content), so the release never scrolls through an empty screen. */
+/* the heights follow the SEGMENTS table in Journey.jsx */
+.journey.is-on{height:1940svh;margin-bottom:-100svh}
+/* zero specificity: any element that already sets its own position keeps it;
+   the rest paint after (above) the sticky stage in tree order */
+:where(.journey.is-on) ~ :where(*){position:relative}
+/* The stage is full-bleed (main has side padding), and clips the growing star
+   so it never creates horizontal overflow. The hero inside gets main's own
+   padding back, so its layout is identical to before. */
+.journey.is-on .journey-stage{position:sticky;top:0;height:100svh;isolation:isolate;overflow:clip;width:var(--journey-vw);margin-inline:calc(50% - var(--journey-vw) / 2)}
+.journey.is-on .journey-hero{max-width:1680px;margin-inline:auto;padding-inline:4.2vw}
+.journey-backdrop,.journey-canvas,.journey-star{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.journey-backdrop{z-index:0;background:#07060b;opacity:var(--space);clip-path:circle(calc(var(--space-open) * 160vmax) at var(--star-x,30%) var(--star-y,50%))}
+.journey-canvas{z-index:1;display:block;opacity:var(--canvas)}
+.journey-hero{position:relative;z-index:2}
+/* after the hero in the markup, so it paints over it */
+.journey-star{z-index:2}
+.journey.is-travelling .journey-hero{pointer-events:none}
+.journey.hero-gone .journey-hero{visibility:hidden}
+
+/* The original hero, handing over to the portal */
+.journey.is-on .poster-copy{opacity:calc(1 - var(--copy-out));translate:0 calc(var(--copy-out) * -56px)}
+.journey.is-on :is(.orbital-grid,.orbit-line,.spark-dust,.scene-hint){opacity:calc(1 - var(--pieces-out))}
+.journey.is-on .studio-scene::before{opacity:calc(1 - var(--pieces-out))}
+.journey.is-on .sculpt:not(.sculpt-star){transform-origin:0 0;opacity:calc(1 - var(--pieces-out));scale:calc(1 + var(--pieces-out) * 2.2);translate:calc(var(--fly-x,0px) * var(--pieces-out)) calc(var(--fly-y,0px) * var(--pieces-out))}
+/* the star itself is drawn on .journey-star from here on (star.js) */
+.journey.star-away .sculpt-star{visibility:hidden}
+
+/* Chapter marker */
+.journey-chapter{position:absolute;z-index:3;inset-inline-start:max(4.2vw,24px);bottom:clamp(28px,7svh,72px);display:grid;gap:6px;color:#f4f2fa;transition:opacity .35s linear;pointer-events:none}
+.journey-chapter-kicker{font:600 12px/1.4 Consolas,monospace;letter-spacing:.18em;color:#b0abbc;justify-self:start}
+.journey-chapter-kicker i{font-style:normal;color:#ffc83d}
+.journey-chapter b{font:900 clamp(34px,4.2vw,64px)/1.1 YekanBakh,Tahoma,sans-serif;letter-spacing:-.04em}
+.journey-chapter small{font:500 11px/1.4 Consolas,monospace;letter-spacing:.12em;color:#ff8a9c;justify-self:start}
+.journey-chapter[data-placeholder=false] small{display:none}
+
+/* The hall's interface layer: everything sits in the right-hand column
+   (the start side in RTL), clear of the figure and of the photograph on the
+   left. Drawn in the logo's language: stepped pixel corners, its colours. */
+.hall-ui{position:absolute;inset:0;z-index:3;pointer-events:none;direction:rtl;color:var(--paper);font-family:YekanBakh,Tahoma,sans-serif;--ui-intro:0;--ui-ceremony:0;--ui-reveal:0;
+ --dot:#ff4160;--ink:#0a0b12;--paper:#f3efe6;--ease:cubic-bezier(.2,.8,.2,1);
+ --step:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+.hall-ui::before{content:"";position:absolute;inset:auto 0 0;height:62svh;background:linear-gradient(to top,rgba(7,6,11,.86),rgba(7,6,11,0));opacity:max(var(--ui-intro),var(--ui-ceremony),var(--ui-reveal))}
+.hall-ui::after{content:"";position:absolute;inset:0 0 0 auto;width:46vw;background:linear-gradient(to left,rgba(7,6,11,.62),rgba(7,6,11,0));opacity:var(--ui-ceremony)}
+.hall-ui>*{z-index:1}
+.hall-ui :is(h2,h3,p,dd){margin:0}
+
+/* the hall's name: the site's own pixel wordmark, set in light on the dark floor */
+.hall-intro{position:absolute;inset-inline-start:max(4.2vw,24px);bottom:clamp(32px,9svh,96px);width:max-content;opacity:var(--ui-intro);translate:0 calc((1 - var(--ui-intro)) * 18px)}
+.hall-intro h2{display:flex;align-items:flex-end;gap:min(2vw,34px);font-weight:900;font-size:min(7.8vw,17svh,158px);line-height:1;letter-spacing:-.04em;color:var(--paper)}
+.hall-intro h2 span{font-size:1.2em;padding-bottom:.1em;margin-bottom:-.235em;clip-path:inset(-20% -4% -30% 100%)}
+.is-intro .hall-intro h2 span{clip-path:inset(-20% -4% -30% -10%);transition:clip-path .55s steps(12) .05s}
+.hall-logo{display:block;height:.86em;width:auto;margin-bottom:.02em;overflow:visible;direction:ltr}
+.hall-logo g{opacity:0;translate:0 41px}
+.hall-logo .face{fill:var(--paper)}
+.is-intro .hall-logo g{opacity:1;translate:0 0;transition:opacity .01s calc(.3s + var(--i)*80ms),translate .28s steps(4) calc(.3s + var(--i)*80ms)}
+.is-intro .hall-logo .shade{translate:20.6px 20.6px;transition:translate .3s steps(4) calc(.62s + var(--i)*80ms)}
+.hall-intro p{margin-top:clamp(30px,5.4svh,56px);display:flex;flex-wrap:wrap;align-items:center;column-gap:.35em;font-weight:600;font-size:clamp(17px,1.65vw,27px);line-height:1.7;color:rgba(243,239,230,.88)}
+.hall-intro p span{display:inline-flex;align-items:center;gap:.5em}
+.hall-intro p bdi{--u:3px;padding:.12em .7em;font-weight:900;font-size:.92em;line-height:1.6;color:#06140c;background:#4be38f;clip-path:polygon(0 calc(var(--u)*2),var(--u) calc(var(--u)*2),var(--u) var(--u),calc(var(--u)*2) var(--u),calc(var(--u)*2) 0,calc(100% - var(--u)*2) 0,calc(100% - var(--u)*2) var(--u),calc(100% - var(--u)) var(--u),calc(100% - var(--u)) calc(var(--u)*2),100% calc(var(--u)*2),100% calc(100% - var(--u)*2),calc(100% - var(--u)) calc(100% - var(--u)*2),calc(100% - var(--u)) calc(100% - var(--u)),calc(100% - var(--u)*2) calc(100% - var(--u)),calc(100% - var(--u)*2) 100%,calc(var(--u)*2) 100%,calc(var(--u)*2) calc(100% - var(--u)),var(--u) calc(100% - var(--u)),var(--u) calc(100% - var(--u)*2),0 calc(100% - var(--u)*2));opacity:0;scale:1.5}
+.hall-ui:not(.is-intro) .hall-intro p{opacity:0}
+.is-intro .hall-intro p{animation:hall-up .5s var(--ease) .85s backwards}
+.is-intro .hall-intro p bdi{opacity:1;scale:1;transition:opacity .1s 1.35s,scale .26s cubic-bezier(.3,0,.2,1) 1.35s}
+/* the six photographs: a small board, and a block that moves to the one in front of us */
+.hall-list{--row:42px;position:absolute;inset-inline-start:max(3.4vw,20px);top:clamp(88px,15svh,160px);width:232px;padding:10px;display:grid;opacity:var(--ui-ceremony);translate:calc((1 - var(--ui-ceremony))*24px) 0}
+.hall-list::before{content:"";position:absolute;inset:0;background:rgba(10,11,18,.84);clip-path:var(--step)}
+.hall-list-cursor{position:absolute;inset-inline:-8px;top:10px;height:var(--row);background:var(--dot);clip-path:var(--step);translate:0 calc(var(--at,0)*var(--row));transition:translate .55s var(--ease),background-color .4s}
+.hall-list button{position:relative;width:100%;height:var(--row);padding:0 12px;display:flex;align-items:center;gap:12px;border:0;border-radius:0;background:none;color:rgba(243,239,230,.66);font:600 16px YekanBakh,Tahoma,sans-serif;text-align:start;cursor:pointer;transition:color .25s}
+.hall-ui.is-ceremony .hall-list button{pointer-events:auto}
+.hall-ui:not(.is-ceremony) .hall-list{visibility:hidden;transition:visibility 0s .5s}
+.hall-list b{width:1.1em;font-weight:900;font-size:17px;text-align:center}
+.hall-list bdi{margin-right:auto;font:700 13px Consolas,"Courier New",monospace;letter-spacing:.02em}
+.hall-list button:hover{background:none;color:var(--paper)}
+.hall-list button.is-on{color:var(--ink);font-weight:900}
+.hall-list button:focus-visible{outline:2px solid var(--paper);outline-offset:-4px}
+.hall-story::before{content:"";position:absolute;inset:-70px -90px -90px -60px;background:radial-gradient(closest-side,rgba(7,6,11,.72),rgba(7,6,11,0));z-index:-1}
+/* who the photograph is about, first; then what happened */
+.hall-story{position:absolute;inset-inline-start:max(4.2vw,24px);bottom:clamp(28px,8svh,84px);width:min(34vw,620px);display:grid;opacity:var(--ui-ceremony);translate:0 calc((1 - var(--ui-ceremony))*18px)}
+.hall-story h3::before{content:none}
+.hall-story article{grid-area:1/1;padding:0;margin:0;align-self:end;visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
+.hall-story article.is-on{visibility:visible;opacity:1;transition:opacity .2s .12s}
+.hall-team{display:block;height:auto;width:calc(var(--cols)*min(.94vw,1.9svh,17px));overflow:visible}
+.hall-team rect{fill:var(--dot);shape-rendering:crispEdges;transform-box:fill-box;transform-origin:center;scale:0}
+article.is-on .hall-team rect{scale:1;transition:scale .34s cubic-bezier(.3,1.5,.5,1) calc(120ms + var(--d))}
+.hall-name{line-height:0}
+.hall-name svg{display:block;height:auto;width:calc(var(--cols)*min(.535vw,1.08svh,9.7px));overflow:visible;shape-rendering:crispEdges}
+.hall-name path{opacity:0}
+.hall-name .shade{fill:var(--dot)}
+.hall-name .face{fill:var(--paper)}
+article.is-on .hall-name .face{opacity:1;transition:opacity .01s calc(120ms + var(--d))}
+article.is-on .hall-name .shade{opacity:1;translate:2px 2px;transition:opacity .01s .62s,translate .24s steps(2) .62s}
+.hall-story .hall-what{margin-top:18px;font-weight:900;font-size:clamp(22px,2vw,34px);line-height:1.4;color:var(--paper)}
+.hall-story .hall-name+.hall-what{margin-top:14px;color:var(--dot)}
+.hall-story article>p:not(.hall-what),.hall-story dd{font-size:clamp(15px,1.15vw,19px);line-height:1.85;color:rgba(243,239,230,.82)}
+.hall-story article>p:not(.hall-what){margin-top:4px;text-wrap:balance}
+.hall-story p bdi{font-weight:700;color:var(--paper)}
+.hall-story dl{margin:6px 0 0;display:grid;gap:8px}.hall-story dl div{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
+.hall-story dt{font-weight:900;font-size:clamp(16px,1.3vw,21px);color:var(--dot);white-space:nowrap}.hall-story dd{margin:0;line-height:1.6}
+article.is-on .hall-what,article.is-on>p:not(.hall-what),article.is-on dl div{animation:hall-up .5s var(--ease) .34s backwards}article.is-on>p:not(.hall-what),article.is-on dl div+div{animation-delay:.42s}
+@keyframes hall-up{from{opacity:0;translate:0 10px}}
+/* name over role, three people */
+.hall-story dl{gap:12px;margin-top:16px}.hall-story dl div{display:block}.hall-story dt{line-height:1.5}.hall-story dd{line-height:1.55}article.is-on dl div:nth-child(3){animation-delay:.5s}
+/* how far through this photograph: a row of pixels */
+.hall-pixels{grid-area:2/1;margin-top:24px;height:8px;position:relative;background:repeating-linear-gradient(to left,rgba(243,239,230,.2) 0 8px,transparent 8px 13px)}
+.hall-pixels i{position:absolute;inset:0;background:repeating-linear-gradient(to left,var(--dot) 0 8px,transparent 8px 13px);clip-path:inset(0 0 0 calc(100% - var(--filled,0)*13px))}
+@media(max-width:820px){
+ .hall-intro{inset-inline:5vw;width:auto;bottom:40px}
+ .hall-intro h2{flex-direction:column;align-items:flex-start;gap:14px;font-size:min(21vw,92px)}
+ .hall-intro h2 span{font-size:1em;margin-bottom:-.06em}
+ .hall-logo{height:auto;width:min(84vw,400px)}
+ .hall-intro p{font-size:17px;margin-top:20px}
+ .hall-list{display:none}
+ .hall-story{inset-inline:5vw;width:auto}
+ .hall-team{width:calc(var(--cols)*min(1.9vw,8px))}
+ .hall-name svg{width:calc(var(--cols)*min(1.42vw,8px))}
+ .hall-story .hall-name+.hall-what{margin-top:10px}
+ .hall-story .hall-what{margin-top:10px;font-size:21px}
+ .hall-story article>p:not(.hall-what),.hall-story dd{font-size:15px;line-height:1.7}
+ .hall-pixels{margin-top:16px}
+ .hall-story{bottom:34px}
+ .hall-story dl{gap:2px;margin-top:10px}
+ .hall-name:has(+dl) svg{width:calc(var(--cols)*min(1.25vw,8px))}
+ .hall-story dt{font-size:15px;line-height:1.35}
+ .hall-story dd{font-size:13.5px;line-height:1.35}
+}
+
+/* after the reveal: a countdown and the way out */
+.hall-reveal{position:absolute;inset-inline-start:max(4.2vw,24px);bottom:clamp(32px,9svh,96px);display:grid;justify-items:start;gap:14px;opacity:var(--ui-reveal);translate:0 calc((1 - var(--ui-reveal)) * 16px)}
+.hall-reveal-label{font-size:14px;font-weight:600;color:rgba(243,239,230,.62)}
+.hall-clock{display:flex;gap:clamp(16px,2.4vw,36px)}
+.hall-clock span{display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:600;color:rgba(243,239,230,.55)}
+.hall-clock b{font-weight:900;font-size:clamp(30px,3vw,48px);line-height:1.1;color:#f3efe6;font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
+.hall-cta{margin-top:6px;display:inline-flex;align-items:center;min-height:46px;padding:0 26px;border-radius:24px;background:#b298ff;border:1px solid #c4afff;color:#160f21;font-weight:700;font-size:16px;text-decoration:none;transition:background .2s}
+.hall-cta:hover{background:#c6b0ff}
+.hall-cta:focus-visible{outline:2px solid #f3efe6;outline-offset:3px}
+.hall-ui.is-live .hall-cta{pointer-events:auto}
+.hall-ui:not(.is-live) .hall-cta{visibility:hidden}
+
+@media (max-width:720px){
+ .journey.is-on{height:1185svh;margin-bottom:-80svh}
+ .journey.is-on .journey-hero{padding-inline:5vw}
+ .journey-chapter{bottom:clamp(24px,5svh,48px)}
+}
+
+/* «سفر یک کد» (StoryJourney.jsx): the story is pinned behind the hero, seen
+   through the star. Its length is set by the component. */
+.journey.is-on.is-story{height:calc(var(--journey-length,1400svh) + 100svh);margin-bottom:0}
+.journey-window{position:absolute;inset:0;z-index:3;overflow:clip;visibility:hidden;background:#0c101a;pointer-events:none}
+.journey-window iframe{display:block;width:100%;height:100%;border:0;pointer-events:none;color-scheme:dark;transform:scale(var(--depth,1))}
+.journey.is-story .journey-star{z-index:4}

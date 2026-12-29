@@ -1,0 +1,48 @@
+/* Standings: the solar system of the teams (StandingsOrbit.jsx) */
+.orbit-frame {position:relative}
+.orbit-frame > h2 {position:absolute;top:0;right:0;z-index:1;margin:0;font-size:clamp(26px,2.7vw,42px);font-weight:900;line-height:1.2;pointer-events:none}
+.orbit-stage {
+ --orbit-1:#ffc83d;--orbit-2:#3faaff;--orbit-3:#ff4160;--orbit-sun:#f7bd1f;
+ position:relative;height:clamp(540px,calc(100svh - 175px),860px);overflow:hidden;
+}
+[data-theme="light"] .orbit-stage {--orbit-1:#8a5a00;--orbit-2:#146cb2;--orbit-3:#ae2b4c}
+.orbit-stage canvas {position:absolute;inset:0;width:100%;height:100%}
+.orbit-team {
+ position:absolute;top:0;left:0;padding:1px 6px;border:0;border-radius:4px;
+ background:var(--page);color:var(--ink);text-align:center;white-space:nowrap;line-height:1.15;cursor:pointer;
+}
+/* the star above the name belongs to the same button */
+.orbit-team::before {content:"";position:absolute;bottom:100%;left:50%;width:var(--star,40px);height:var(--star,40px);transform:translateX(-50%)}
+.orbit-team b {display:block;font-size:calc(24px*var(--orbit-size,1));font-weight:900}
+.orbit-team span {font-size:max(13px,calc(14px*var(--orbit-size,1)));font-weight:600;color:var(--quiet)}
+.orbit-team.is-top {z-index:1}
+.orbit-team.is-top b {font-size:calc(32px*var(--orbit-size,1))}.orbit-team.is-top span {font-size:max(13px,calc(16px*var(--orbit-size,1)))}
+.orbit-rank-1 b {color:var(--orbit-1)}.orbit-rank-2 b {color:var(--orbit-2)}.orbit-rank-3 b {color:var(--orbit-3)}
+.orbit-team.orbit-rank-1 b {font-size:calc(38px*var(--orbit-size,1))}
+.orbit-team.is-zero b {font-size:calc(19px*var(--orbit-size,1));color:var(--quiet)}
+.orbit-team:is(:hover,:focus-visible,[aria-pressed="true"]) {z-index:2}
+.orbit-team:is(:hover,:focus-visible,[aria-pressed="true"]) span {color:var(--ink)}
+.orbit-team:focus-visible {outline:2px solid var(--purple);outline-offset:1px}
+.orbit-card {
+ position:absolute;top:0;left:0;z-index:3;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+}
+.orbit-card > b {font-size:17px}
+.orbit-card ul {display:grid;grid-template-columns:repeat(5,42px);gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.orbit-card li {display:grid;justify-items:center;padding:4px 0;border-radius:6px;background:var(--soft);font-size:14px;font-weight:700;line-height:1.35}
+.orbit-card li span {font:700 12px/1.4 Consolas,monospace;color:var(--quiet)}
+.orbit-card li.is-solved {background:#1b5a3f;color:#fff}.orbit-card li.is-solved span {color:#d5f5e5}
+.orbit-card li.is-empty {background:none;color:var(--quiet)}
+.orbit-note {margin:6px 0 0;color:var(--quiet);font-size:13px}
+/* the plain table stays for screen readers, and for everyone on small screens */
+@media (min-width:721px) {
+ .orbit-table {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (max-width:720px) {
+ .orbit-table .is-totals table {min-width:0}
+ .orbit-frame > h2 {position:static}
+ .orbit-stage {height:440px;margin-inline:-8px}
+ .orbit-team {padding:0 3px}.orbit-team span {display:none}
+ .orbit-team b,.orbit-team.is-top b,.orbit-team.is-zero b {font-size:13px}
+ .orbit-team.is-top b,.orbit-team.orbit-rank-1 b {font-size:18px}
+ .orbit-card {display:none}
+}

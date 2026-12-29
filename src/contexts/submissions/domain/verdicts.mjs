@@ -1,0 +1,1 @@
+export const labels = { queued: "در صف داوری", judging: "در حال داوری", accepted: "پذیرفته شد", wrong_answer: "پاسخ نادرست", time_limit: "پایان مهلت اجرا", memory_limit: "حافظه بیش از حد", runtime_error: "خطای اجرا", compile_error: "خطای کامپایل", output_limit: "خروجی بیش از حد", judge_error: "خطای داور", manual_score: "امتیاز مدیر" };

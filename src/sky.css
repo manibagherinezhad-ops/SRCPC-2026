@@ -1,0 +1,55 @@
+/* Team submissions: every problem a constellation (SubmissionSky.jsx). The night
+   sky keeps its own colours in both themes. */
+.sky-stage {position:relative;height:clamp(560px,calc(100svh - 175px),880px);overflow:hidden;background:#0c0b10;color:#f4f2fa}
+.sky-stage canvas {position:absolute;inset:0;width:100%;height:100%}
+.sky-title {position:absolute;top:12px;inset-inline:calc(max(0px,50% - 840px) + 4.2vw);z-index:1;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.sky-title h2 {margin:0;font-size:clamp(26px,2.7vw,42px);font-weight:900;line-height:1.2;color:#f4f2fa}
+.sky-title p {margin:4px 0 0;color:#a49eb2;font-size:16px;font-weight:600}
+.sky-title p b {color:#ffc83d;font-size:26px;font-weight:900;line-height:1}
+.sky-title .outline {pointer-events:auto;background:#17151f;border-color:#3a3448;color:#f4f2fa}
+.sky-star {position:absolute;top:0;left:0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.sky-star:focus-visible {outline:2px solid #fff;outline-offset:3px}
+.sky-card {position:absolute;z-index:3;width:268px;padding:16px;border:1px solid #453a55;border-radius:16px;background:#15131cf2}
+.sky-card > b {display:block;font-size:22px;font-weight:900;line-height:1.3;color:#ff5a74}
+.sky-card > b.is-done {color:#ffc83d}.sky-card > b.is-waiting {color:#58b4ff}
+.sky-card p {margin:3px 0 0;color:#cfc9dc;font-size:14px;font-weight:600}
+.sky-card pre {min-height:88px;margin:12px 0 0;padding:9px 11px;border-radius:10px;background:#0b0a10;color:#d9d4e6;font:600 12px/1.45 Consolas,"JetBrains Mono",monospace;text-align:left;white-space:pre;overflow:hidden}
+.sky-card button {width:100%;height:38px;margin-top:12px;border:0;border-radius:9px;background:#f4f2fa;color:#121019;font-weight:700;cursor:pointer}
+.sky-card button:hover {background:#fff}
+/* the plain table stays for screen readers, for small screens, and for an earlier contest's submissions */
+@media (min-width:721px) {
+ .sky-table.is-spare {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (max-width:720px) {
+ .sky-stage {height:440px}
+ .sky-title {inset-inline:16px}
+ .sky-star,.sky-card {display:none}
+}
+.sky-table {margin-top:24px}
+/* the code window (SubmissionSource.jsx) */
+html .react-dialog.code-dialog {width:min(880px,100%);padding:0;border:1px solid #453a55;border-radius:20px;background:#0c0b10;color:#f4f2fa;box-shadow:0 30px 110px #000a}
+.react-backdrop:has(.code-dialog) {background:#08070cb8}
+.react-dialog.code-dialog .close-dialog {z-index:2;color:#cfc9dc}
+.react-dialog.code-dialog .close-dialog:hover {color:#fff}
+.code-sky {position:relative;padding:22px 30px 20px}
+.code-stars {position:absolute;inset:0;width:100%;height:100%}
+.code-sky > :not(.code-stars) {position:relative}
+.code-head-line {display:flex;align-items:center;gap:16px;padding-inline-end:44px}
+.code-planet {flex:none;width:108px;height:118px;margin:-6px -14px -4px 0}
+.code-sky h3 {margin:0;font-size:28px;font-weight:900;line-height:1.3;color:#f4f2fa}
+.code-sky p {display:flex;flex-wrap:wrap;gap:2px 18px;margin:4px 0 0;color:#cfc9dc;font-size:15px;font-weight:600}
+.code-sky p b {font-weight:900;color:#ff5a74}.code-sky p b.is-done {color:#ffc83d}.code-sky p b.is-wait {color:#58b4ff}
+.code-window {display:flex;max-height:max(180px,calc(100svh - 330px));margin-top:14px;overflow:auto;border:1px solid #37304a;border-radius:14px;background:#0f0d15e6;overscroll-behavior:contain}
+.code-window:focus-visible {outline:2px solid #58b4ff;outline-offset:2px}
+.code-window pre {margin:0;padding:16px 0;font:14px/1.75 Consolas,"JetBrains Mono",monospace;text-align:left;white-space:pre;overflow-wrap:normal}
+.code-window .code-lines {position:sticky;left:0;flex:none;min-width:52px;padding-inline:14px;background:#0f0d15;color:#6d667d;text-align:right;user-select:none}
+.code-window .code-text {flex:1;padding-inline:8px 24px;color:#e9e5f2}
+.code-word {color:#6fbcff}.code-number {color:#ffc83d}.code-quote {color:#ffd98a}.code-call {color:#c9b6ff}.code-head {color:#ff7d92}.code-note {color:#8a829b}
+.code-foot {display:flex;justify-content:center;margin-top:30px}
+.code-foot button {height:42px;padding:0 24px;border:0;border-radius:11px;background:#f4f2fa;color:#121019;font-weight:700;cursor:pointer}
+.code-foot button:hover {background:#fff}.code-foot button:focus-visible {outline:2px solid #fff;outline-offset:3px}
+@media (max-width:720px) {
+ .code-sky {padding:16px 14px}
+ .code-head-line {gap:8px}.code-sky h3 {font-size:22px}
+ .code-planet {margin-inline:-14px -6px}
+}

@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+next-env.d.ts
+
+/deploy/contest-end-502.html
+/public/contest-end-502.html
+
+# Commercial fonts: kept on the computer, never in the repository
+/public/fonts/
+/public/story/*.woff
+/public/story/Morabba-*.woff2
+
+# Music, covers and lyrics are not ours to publish
+/private/

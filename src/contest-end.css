@@ -1,0 +1,27 @@
+.contest-end-page {
+  color-scheme: light dark;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  padding: clamp(24px, 6vw, 96px);
+  background:
+    radial-gradient(ellipse at 16% 8%, light-dark(#d8efff, #164565), transparent 62%),
+    radial-gradient(ellipse at 88% 90%, light-dark(#fff0b9, #453d1e), transparent 58%),
+    light-dark(#f5f3fa, #0c0b10);
+  color: light-dark(#1b1722, #f4f2fa);
+  font-family: YekanBakh, system-ui, sans-serif;
+  text-align: center;
+}
+
+.contest-end-page #end-screen {
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 3vw, 36px);
+  width: min(100%, 900px);
+}
+
+.contest-end-page img { display: block; width: min(65%, clamp(160px, 26vw, 360px)); height: auto; }
+.contest-end-page h1 { margin: 0; font-size: clamp(32px, 6vw, 72px); font-weight: 900; line-height: 1.35; }
+.contest-end-page p { margin: 0; color: light-dark(#4f6477, #d2ddea); font-size: clamp(16px, 2vw, 24px); line-height: 1.9; }
