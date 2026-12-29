@@ -2,7 +2,7 @@
 
 The website of **SRCPC**, the programming contest of the Science and Research Branch (دانشگاه آزاد اسلامی، واحد علوم و تحقیقات). Contestants read the problems, submit code and follow the standings here, and the home page tells the story of one submission as a 3D scroll film.
 
-**[Live demo](https://YOUR-DEMO.vercel.app)**
+**[Live demo](https://srcpc-2026.netlify.app)**
 
 ![Home page](docs/hero.jpg)
 
